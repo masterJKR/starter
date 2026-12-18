@@ -1,6 +1,6 @@
 name: Hello Actions
 on:
-  workflow_dispath:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
