@@ -1,0 +1,31 @@
+name: Gakkai CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install
+        run: npm ci
+      - name: Test price
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Save dist
+        uses: actions/upload-artifact@v6
+        with:
+          name: gakkai-dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 3
